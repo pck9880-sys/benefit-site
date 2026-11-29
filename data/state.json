@@ -108,7 +108,7 @@
    "address": true,
    "birth": true
   },
-  "at": "2026-11-29T20:38+09:00"
+  "at": "2026-11-29T21:36+09:00"
  },
  "contest_last_date": "2026-11-20",
  "blog_date": "2026-11-29",
@@ -1776,7 +1776,7 @@
    "artist": "Pokki DJ"
   }
  ],
- "kpi_last_date": "2026-11-28",
+ "kpi_last_date": "2026-11-29",
  "contest_retry": [
   {
    "id": "202611190019",
