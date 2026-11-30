@@ -3,7 +3,7 @@
 {% block head %}{% if title and total < 3 %}<meta name="robots" content="noindex,follow">{% endif %}{% endblock %}
 {% block bodyclass %}{% if not title and page == 1 %}is-home{% endif %}{% endblock %}
 {% block main %}
-{% if not title and page == 1 %}
+{% if not title and page == 1 and splash_on %}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="spWave" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence id="spWt" type="fractalNoise" baseFrequency=".012 .018" numOctaves="2" seed="7"/><feDisplacementMap id="spWd" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="splash" id="splash" aria-hidden="true" hidden>
   <div class="sp-stage">
@@ -72,6 +72,7 @@
 </div>
 </div>
 <div class="sp-row">
+<a class="sp-banner chg-banner" href="{{ base }}/insights/"><span class="chg-n">{{ total }}</span><span><small>베네피 데이터</small><b>데이터로 본 정부 지원금, 온라인 신청은 몇 %일까</b><em>분석 보기 →</em></span></a>
 <a class="sp-banner chg-banner" href="{{ base }}/tips/mistakes/"><span class="chg-n">TIP</span><span><small>운영자 가이드</small><b>지원금 신청할 때 많이 하는 실수 10가지</b><em>읽어보기 →</em></span></a>
 <a class="sp-banner chg-banner ye-banner" href="{{ base }}/special/year-end-tax/"><span class="chg-n">13월</span><span><small>2027년 1월 연말정산 대비</small><b>놓치기 쉬운 공제 TOP 10, 체크해 보세요</b><em>체크하러 가기 →</em></span></a>
 <a class="sp-banner chg-banner fun-banner" href="{{ base }}/fun/"><span class="chg-n"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1.2C7 7 10 7 12 7zm0 0c1.5-3 5-3.5 5-1.2C17 7 14 7 12 7z"/></svg></span><span><small>NEW · 혜택 놀이터</small><b>유형 테스트 · 놓친 돈 영수증 · 지원금 빙고</b><em>놀러 가기 →</em></span></a>

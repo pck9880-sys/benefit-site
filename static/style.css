@@ -957,3 +957,17 @@ html.sp-on,html.sp-on body{overflow:hidden}
 .pil-s h2 em{flex:none;font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:14px;background:#6b4cf5}
 .pil-s p{line-height:1.8;color:#3d3f5a;margin:0 0 10px}.pil-tip{background:#f6f5ff;border-left:4px solid #6b4cf5;border-radius:0 12px 12px 0;padding:12px 14px}.pil-tip b{display:block;color:#4f3fd9;margin-bottom:2px}
 .pil-link{display:inline-block;margin-top:4px;font-weight:800;color:#4f3fd9;text-decoration:none}
+/* 데이터 분석 */
+.ins-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 10px}
+.ins-kpi div{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column}
+.ins-kpi b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:#4f3fd9;line-height:1.1;font-variant-numeric:tabular-nums}.ins-kpi b small{font-size:18px;margin-left:2px}
+.ins-kpi span{font-weight:700;font-size:14px;margin-top:4px}.ins-kpi em{font-style:normal;color:#8a8cab;font-size:12.5px}
+.ins-s h2{font-size:20px;margin:30px 0 8px}.ins-s p{line-height:1.8;color:#3d3f5a;margin:0 0 12px}
+.ins-bars{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ins-bars li{display:grid;grid-template-columns:96px 1fr 32px;align-items:center;gap:10px;font-size:14px}
+.ins-bars span{font-weight:700;color:#2b2d45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ins-bars i{height:12px;border-radius:6px;background:#f0eefc;overflow:hidden}.ins-bars i b{display:block;height:100%;border-radius:6px;background:#6b4cf5}
+.ins-bars em{font-style:normal;font-weight:800;color:#4f3fd9;text-align:right;font-variant-numeric:tabular-nums}
+.ins-take{padding-left:18px;line-height:1.8;color:#3d3f5a}.ins-take li{margin-bottom:8px}.ins-take b{color:#1d2433}
+.ins-cta{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+@media(max-width:640px){.ins-kpi{grid-template-columns:1fr}.ins-kpi div{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}.ins-kpi b{font-size:28px}}

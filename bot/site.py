@@ -143,6 +143,7 @@ def build():
     cats = sorted(fields.items(), key=lambda kv: -len(kv[1]["posts"]))
     env.globals["categories"] = [(k, v["name"], len(v["posts"])) for k, v in cats]
     env.globals["recent"] = posts[:6]
+    env.globals["splash_on"] = False  # 애드센스 심사 기간에는 첫 화면 표지를 끔 (True로 바꾸면 다시 켜짐)
     env.globals["news"] = news_items()
     # 대상별·지역별·마감 분류 (모든 페이지 사이드바에서 쓰므로 먼저 계산)
     from datetime import date
@@ -305,6 +306,28 @@ def build():
     from .pillars import PILLARS
     for g in PILLARS:
         write(f"tips/{g['slug']}/index.html", env.get_template("pillar.html").render(g=g, canonical=f"{config.SITE_URL}/tips/{g['slug']}/"))
+    # 데이터로 본 지원금 (자동 집계)
+    import collections as _c, re as _r
+    _n = len(posts)
+    _field = _c.Counter(d["source"].get("field") or "기타" for d in posts).most_common()
+    _local = sum(1 for d in posts if d.get("region") and d["region"] != "national")
+    _online = sum(1 for d in posts if d["source"].get("apply_url"))
+    _always = sum(1 for d in posts if d.get("dl_state") == "always")
+    _aud = _c.Counter(a for d in posts for a in d.get("audiences", []))
+    from .taxonomy import AUDIENCE_NAMES
+    _aud = [(AUDIENCE_NAMES.get(k, k), v) for k, v in _aud.most_common(6)]
+    def _kind(a):
+        a = a or ""
+        if _r.search(r"융자|대출", a): return "융자·대출"
+        if _r.search(r"감면|할인|면제", a): return "감면·할인"
+        if _r.search(r"[0-9].*원", a): return "현금·바우처"
+        return "서비스·기타"
+    _kinds = _c.Counter(_kind(d["key"].get("amount")) for d in posts).most_common()
+    pct = lambda x: round(x / _n * 100) if _n else 0
+    ins = {"n": _n, "date": datetime.now().strftime("%Y.%m.%d"), "field": _field, "fmax": _field[0][1] if _field else 1,
+           "local": _local, "local_p": pct(_local), "online": _online, "online_p": pct(_online), "always": _always, "always_p": pct(_always),
+           "aud": _aud, "amax": _aud[0][1] if _aud else 1, "kinds": _kinds, "kmax": _kinds[0][1] if _kinds else 1, "pct": pct}
+    write("insights/index.html", env.get_template("insights.html").render(i=ins, canonical=f"{config.SITE_URL}/insights/"))
     write("wallet/index.html", env.get_template("wallet.html").render(canonical=f"{config.SITE_URL}/wallet/"))
     write("finder/index.html", env.get_template("finder.html").render(canonical=f"{config.SITE_URL}/finder/"))
     write("special/2027-changes/index.html", env.get_template("changes.html").render(items=CHANGES_2027, canonical=f"{config.SITE_URL}/special/2027-changes/"))
@@ -328,7 +351,7 @@ def build():
 
     # SEO 파일
     from . import specials
-    urls = [f"{config.SITE_URL}/{rel}" for rel, _ in CALCS] + [f"{config.SITE_URL}/special/{sp['slug']}/" for sp in specials.SPECIALS] + [f"{config.SITE_URL}/special/2027-changes/", f"{config.SITE_URL}/finder/", f"{config.SITE_URL}/special/life/", f"{config.SITE_URL}/special/2027-calendar/", f"{config.SITE_URL}/fun/", f"{config.SITE_URL}/fun/type/", f"{config.SITE_URL}/fun/missed/", f"{config.SITE_URL}/fun/bingo/", f"{config.SITE_URL}/fun/16/", f"{config.SITE_URL}/special/year-end-tax/", f"{config.SITE_URL}/updates/", f"{config.SITE_URL}/tips/mistakes/"] + [f"{config.SITE_URL}/fun/16/{k}/" for k in ("ENTJ","INTJ","INTP","ENTP","INFJ","INFP","ENFP","ENFJ","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP")] + [f"{config.SITE_URL}/guide/{g[0]}/" for g in GUIDES]
+    urls = [f"{config.SITE_URL}/{rel}" for rel, _ in CALCS] + [f"{config.SITE_URL}/special/{sp['slug']}/" for sp in specials.SPECIALS] + [f"{config.SITE_URL}/special/2027-changes/", f"{config.SITE_URL}/finder/", f"{config.SITE_URL}/special/life/", f"{config.SITE_URL}/special/2027-calendar/", f"{config.SITE_URL}/fun/", f"{config.SITE_URL}/fun/type/", f"{config.SITE_URL}/fun/missed/", f"{config.SITE_URL}/fun/bingo/", f"{config.SITE_URL}/fun/16/", f"{config.SITE_URL}/special/year-end-tax/", f"{config.SITE_URL}/updates/", f"{config.SITE_URL}/tips/mistakes/", f"{config.SITE_URL}/insights/"] + [f"{config.SITE_URL}/fun/16/{k}/" for k in ("ENTJ","INTJ","INTP","ENTP","INFJ","INFP","ENFP","ENFJ","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP")] + [f"{config.SITE_URL}/guide/{g[0]}/" for g in GUIDES]
     urls += [f"{config.SITE_URL}/", f"{config.SITE_URL}/latest/", f"{config.SITE_URL}/check/", f"{config.SITE_URL}/deadline/"]
     urls += [f"{config.SITE_URL}/c/{s}/" for s, v in cats if len(v["posts"]) >= 3]
     urls += [f"{config.SITE_URL}/target/{s}/" for s, _, _ in targets if len(target_items[s]) >= 3] + [f"{config.SITE_URL}/region/{s}/" for s, _, _ in regions if len(region_items[s]) >= 3]

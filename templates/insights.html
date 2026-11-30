@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}데이터로 본 정부 지원금 {{ i.n }}개 · 분야·대상·신청 방법 분석 | {{ site_name }}{% endblock %}
+{% block desc %}베네피가 정리한 정부·지자체 지원제도 {{ i.n }}개를 분야, 대상, 지원 형태, 온라인 신청 여부로 나눠 분석했어요. 매일 자동으로 갱신돼요.{% endblock %}
+{% block ogtype %}article{% endblock %}
+{% block main %}
+<article class="tool ins">
+  <span class="chg-chip">베네피 데이터 · {{ i.date }} 기준</span>
+  <h1 class="tool-h">데이터로 본 정부 지원금 {{ i.n }}개</h1>
+  <p class="pil-by">글 · 베네피 운영자 · 공공데이터를 매일 자동 집계해요</p>
+  <p class="pil-lead">베네피에 정리된 지원제도 {{ i.n }}개를 한데 모아 숫자로 살펴봤어요. 어떤 분야가 많은지, 누구를 위한 제도가 많은지, 온라인으로 신청할 수 있는 건 얼마나 되는지 정리했어요.</p>
+
+  <div class="ins-kpi">
+    <div><b>{{ i.online_p }}<small>%</small></b><span>온라인 신청 가능</span><em>{{ i.online }}개 / {{ i.n }}개</em></div>
+    <div><b>{{ i.always_p }}<small>%</small></b><span>언제든 신청(상시)</span><em>{{ i.always }}개</em></div>
+    <div><b>{{ i.local_p }}<small>%</small></b><span>지자체 지원</span><em>{{ i.local }}개 · 나머지는 전국 공통</em></div>
+  </div>
+
+  <section class="ins-s"><h2>분야별로 보면</h2>
+    <p>가장 많은 분야는 <b>{{ i.field[0][0] }}</b>({{ i.field[0][1] }}개, {{ i.pct(i.field[0][1]) }}%)이고, 그다음은 {{ i.field[1][0] }}({{ i.field[1][1] }}개)예요.</p>
+    <ul class="ins-bars">{% for k, v in i.field %}<li><span>{{ k }}</span><i><b style="width:{{ (v / i.fmax * 100)|round(1) }}%"></b></i><em>{{ v }}</em></li>{% endfor %}</ul>
+  </section>
+
+  <section class="ins-s"><h2>누구를 위한 제도가 많을까</h2>
+    <p>대상이 정해진 제도 중에서는 <b>{{ i.aud[0][0] }}</b> 대상이 {{ i.aud[0][1] }}개로 가장 많아요. 한 제도가 여러 대상에 해당할 수 있어서 합계는 전체보다 많을 수 있어요.</p>
+    <ul class="ins-bars">{% for k, v in i.aud %}<li><span>{{ k }}</span><i><b style="width:{{ (v / i.amax * 100)|round(1) }}%"></b></i><em>{{ v }}</em></li>{% endfor %}</ul>
+  </section>
+
+  <section class="ins-s"><h2>무엇으로 받을까</h2>
+    <p>지원 내용을 형태별로 나눠 보면 현금·바우처처럼 금액이 정해진 제도가 {{ i.kinds|selectattr(0, 'equalto', '현금·바우처')|map(attribute=1)|first|default(0) }}개예요. 감면·할인이나 융자처럼 돈을 직접 받지 않는 제도도 꽤 있어서, "얼마 받나"만 보지 말고 "얼마 아끼나"도 함께 보는 게 좋아요.</p>
+    <ul class="ins-bars">{% for k, v in i.kinds %}<li><span>{{ k }}</span><i><b style="width:{{ (v / i.kmax * 100)|round(1) }}%"></b></i><em>{{ v }}</em></li>{% endfor %}</ul>
+  </section>
+
+  <section class="ins-s"><h2>이 숫자에서 알 수 있는 것</h2>
+    <ul class="ins-take">
+      <li><b>온라인 신청이 절반 남짓이에요.</b> 나머지는 주민센터 방문이나 전화가 필요해요. 방문 전에 필요한 서류를 전화로 먼저 확인하면 헛걸음을 줄일 수 있어요.</li>
+      <li><b>상시 신청 제도가 많아요.</b> 마감이 없다고 미루면 받을 수 있는 기간만 줄어드는 경우가 많으니, 해당되면 바로 신청하는 게 이득이에요.</li>
+      <li><b>사는 곳에 따라 추가 지원이 있어요.</b> 전국 공통 제도 외에 시·도와 시·군·구가 따로 주는 지원이 있으니 주소지 지원도 꼭 확인하세요.</li>
+    </ul>
+  </section>
+
+  <div class="ins-cta"><a class="btn" href="{{ base }}/finder/">나에게 해당되는 지원금 찾기 →</a><a class="btn ghost" href="{{ base }}/tips/mistakes/">신청할 때 많이 하는 실수 10가지</a></div>
+  <p class="disc">집계 기준: 베네피에 게시된 지원제도 {{ i.n }}개 (행정안전부 「대한민국 공공서비스(혜택) 정보」 공공데이터 기반). 베네피가 고른 제도만 포함한 표본이라 전체 정부 지원제도의 비율과는 다를 수 있어요. 새 글이 올라올 때마다 자동으로 다시 계산돼요.</p>
+</article>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"데이터로 본 정부 지원금 {{ i.n }}개","dateModified":"{{ i.date|replace('.', '-') }}","author":{"@type":"Person","name":"베네피 운영자"},"publisher":{"@type":"Organization","name":"Benefy"}}</script>
+{% endblock %}
