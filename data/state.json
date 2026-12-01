@@ -6,7 +6,7 @@
  "force_generate": false,
  "cost": {
   "2026-11": 9.33321,
-  "2026-12": 0.16913
+  "2026-12": 0.21159
  },
  "used_ids": [
   "149200000026",
@@ -116,10 +116,10 @@
    "address": true,
    "birth": true
   },
-  "at": "2026-12-01T23:03+09:00"
+  "at": "2026-12-02T01:14+09:00"
  },
  "contest_last_date": "2026-11-20",
- "blog_date": "2026-12-01",
+ "blog_date": "2026-12-02",
  "blog_count": 2,
  "last_generate_hour": "2026-12-01 18",
  "queue": [
