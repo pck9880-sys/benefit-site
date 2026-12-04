@@ -122,7 +122,7 @@
    "address": true,
    "birth": true
   },
-  "at": "2026-12-05T07:38+09:00"
+  "at": "2026-12-05T08:38+09:00"
  },
  "contest_last_date": "2026-11-20",
  "blog_date": "2026-12-05",
@@ -1559,7 +1559,7 @@
   }
  ],
  "adsense_alert_sent": true,
- "news_date": "2026-12-04",
+ "news_date": "2026-12-05",
  "news_sent": [
   "7d99443df7",
   "99599f0286",
