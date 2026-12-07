@@ -50,6 +50,8 @@ jobs:
       ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
       GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
       NAVER_SITE_VERIFICATION: ${{ vars.NAVER_SITE_VERIFICATION }}
+      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      THREADS_GAP_HOURS: ${{ vars.THREADS_GAP_HOURS }}
     steps:
       - uses: actions/checkout@v4
 
@@ -110,6 +112,16 @@ jobs:
           git add data/indexnow_sent.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "auto: indexnow" && (git push || (git pull --rebase && git push))
+          fi
+
+      - name: 스레드 자동 게시
+        if: success() && env.THREADS_TOKEN != ''
+        continue-on-error: true
+        run: |
+          python -m bot.threads
+          git add data/threads_sent.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "auto: threads" && (git push || (git pull --rebase && git push))
           fi
 
       - uses: actions/configure-pages@v5
