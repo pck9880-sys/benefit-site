@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}주거급여 계산기 (2026) · 월세 지원 얼마 받나 | {{ site_name }}{% endblock %}
+{% block desc %}지역·가구원 수·월세·소득만 넣으면 2026년 주거급여(임차급여)를 받을 수 있는지, 한 달에 얼마인지 바로 계산해 드려요.{% endblock %}
+{% block main %}
+<div class="tool">
+  <h1 class="tool-h">주거급여 계산기</h1>
+  <p class="tool-sub">월세·전세 사는 가구가 받는 임차급여를 계산해요. 입력값은 저장되지 않아요.</p>
+  <form class="tool-form" onsubmit="return false">
+    <label>사는 지역<select id="gj"><option value="0">서울 (1급지)</option><option value="1">경기·인천 (2급지)</option><option value="2">광역시·세종·특례시 (3급지)</option><option value="3" selected>그 외 지역 (4급지)</option></select></label>
+    <label>가구원 수<select id="hh">{% for n in range(1, 7) %}<option value="{{ n }}"{% if n == 1 %} selected{% endif %}>{{ n }}인 가구</option>{% endfor %}</select></label>
+    <label>월세 (전세는 보증금×0.04÷12)<span class="won"><input id="rent" type="number" inputmode="numeric" placeholder="예: 35"><em>만 원</em></span></label>
+    <label>월 소득인정액 (모르면 월 소득)<span class="won"><input id="inc" type="number" inputmode="numeric" placeholder="예: 100"><em>만 원</em></span></label>
+  </form>
+  <div class="tool-res" id="res" hidden>
+    <small id="lb">예상 주거급여</small>
+    <strong>월 <span id="amt">0</span>만 원</strong>
+    <span id="std"></span>
+  </div>
+  <ul class="tool-list" id="lv"></ul>
+  <p class="tool-sub">소득인정액은 재산까지 반영한 금액이에요. 재산이 있으면 <a href="{{ base }}/calc/median/">기준 중위소득 계산기</a>의 '소득인정액으로 계산'에서 먼저 구해 보세요.</p>
+  <p class="disc">2026년 주거급여 기준(국토교통부 고시)으로 계산한 참고값이에요. 선정기준은 기준 중위소득 48% 이하, 소득인정액이 생계급여 선정기준(32%)을 넘으면 넘는 금액의 30%를 자기부담분으로 빼요. 실제 지급액은 실제 임차료와 기준임대료 중 적은 금액을 기준으로 하며, 조사 결과에 따라 달라질 수 있어요.</p>
+  <p class="srcs">공식 출처 · <a href="https://www.molit.go.kr" target="_blank" rel="noopener">국토교통부 ↗</a> · <a href="https://www.easylaw.go.kr" target="_blank" rel="noopener">찾기쉬운 생활법령 ↗</a> · <a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로 ↗</a> · 기준 확인 2026.12</p>
+</div>
+{% include "calc_seo.html" %}
+<script>
+(function(){
+  var R=[[369000,414000,492000,571000,591000,699000],[300000,335000,401000,463000,479000,568000],[247000,275000,327000,381000,394000,463000],[212000,238000,283000,329000,340000,402000]];
+  var M=[2564238,4199292,5359036,6494738,7556719,8555952];
+  var $=function(i){return document.getElementById(i)};
+  function man(v){return (Math.round(v/1000)/10).toLocaleString()}
+  function run(){var g=+$('gj').value,h=+$('hh').value,base=R[g][h-1],m=M[h-1],sel=m*0.48,liv=m*0.32;
+    var rent=parseFloat($('rent').value)*1e4,inc=parseFloat($('inc').value)*1e4;
+    $('std').textContent='기준임대료 월 '+man(base)+'만 원 · 선정기준 월 '+man(sel)+'만 원 이하';
+    var ok=!isNaN(rent)&&!isNaN(inc)&&rent>0&&inc>=0;$('res').hidden=!ok;if(!ok){$('lv').innerHTML='';return}
+    var cap=Math.min(rent,base),self=Math.max(0,(inc-liv)*0.3),pay=inc>sel?0:Math.max(0,cap-self);
+    if(inc<=sel&&rent>base*5)pay=10000;
+    $('amt').textContent=man(pay);$('lb').textContent=inc>sel?'소득 기준을 넘어서 받기 어려워요':'예상 주거급여';
+    $('lv').innerHTML=[['소득 기준 (중위 48%)',man(sel)+'만 원 이하',inc<=sel],['인정되는 월세',man(cap)+'만 원 (기준임대료 한도)',true],['자기부담분',self?man(self)+'만 원 차감':'없음 (생계급여 기준 이하)',!self]]
+      .map(function(l){return '<li class="'+(l[2]?'y':'n')+'"><b>'+l[0]+'</b><span>'+l[1]+'</span><i></i></li>'}).join('')}
+  ['gj','hh','rent','inc'].forEach(function(i){$(i).oninput=run;$(i).onchange=run});run();
+})();
+</script>
+{% endblock %}

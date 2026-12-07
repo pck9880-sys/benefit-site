@@ -14,13 +14,14 @@ from . import config, taxonomy
 PER_PAGE = 12
 HOME_LATEST = 6
 CALCS = [("calc/", "calc_index.html"), ("calc/median/", "calc_median.html"), ("calc/unemployment/", "calc_unemp.html"), ("calc/parental-leave/", "calc_parental.html"), ("calc/baby/", "calc_baby.html"),
-         ("calc/severance/", "calc_severance.html"), ("calc/youth-savings/", "calc_youthsave.html")]
+         ("calc/severance/", "calc_severance.html"), ("calc/youth-savings/", "calc_youthsave.html"), ("calc/housing/", "calc_housing.html")]
 TOOL_RULES = [  # 글 제목·요약 키워드 → 관련 도구 (내부 링크)
     (("실업", "구직급여", "실직"), "calc/unemployment/", "실업급여 계산기", "하루 얼마, 며칠 받는지"),
     (("퇴직",), "calc/severance/", "퇴직금 계산기", "세후 실수령액까지"),
     (("육아휴직", "육아기"), "calc/parental-leave/", "육아휴직급여 계산기", "6+6 포함 월별 금액"),
     (("출산", "임신", "임산부", "아동수당", "부모급여", "첫만남", "영아", "산후"), "calc/baby/", "출산·육아 지원금 계산기", "우리 아이가 받는 총액"),
     (("적금", "도약계좌", "저축계좌", "미래적금"), "calc/youth-savings/", "청년미래적금 계산기", "만기 수령액·정부기여금"),
+    (("주거급여", "월세", "임차"), "calc/housing/", "주거급여 계산기", "우리 집 월세 지원 얼마"),
     (("중위소득", "기초생활", "생계급여", "주거급여", "의료급여", "교육급여", "차상위", "저소득"), "calc/median/", "기준 중위소득 계산기", "우리 집은 몇 %일까"),
     (("연말정산", "세액공제", "소득공제", "근로장려금", "자녀장려금"), "special/year-end-tax/", "연말정산 놓치는 공제 TOP 10", "13월의 월급 체크리스트"),
 ]
