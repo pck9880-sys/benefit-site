@@ -468,7 +468,7 @@ def tick():
             if st.get("post_requests"):
                 handle_requests(st)
             t = now()
-            if t.hour >= config.NEWS_HOUR_KST and st.get("news_date") != t.strftime("%Y-%m-%d"):
+            if not st["paused"] and t.hour >= config.NEWS_HOUR_KST and st.get("news_date") != t.strftime("%Y-%m-%d"):
                 st["news_date"] = t.strftime("%Y-%m-%d")
                 try:  # 오늘 뜨는 지원금 뉴스 → 알림 + 정부24에 있으면 대기열 맨 앞
                     from . import news
@@ -479,14 +479,16 @@ def tick():
                 generate(st)
             auto_approve(st)
             backfill_conditions()
-            from . import blog
-            blog.run(st, notify)
+            if not st["paused"]:  # 일시정지 중에는 블로그용 글도 쉼
+                from . import blog
+                blog.run(st, notify)
         else:
             print("지원금 사이트: API 키가 없어 글 생성은 건너뜁니다.")
         if config.CONTESTS_ON:  # 공모전 중단 중
             contest.run(st, notify)
-        from . import kpi
-        kpi.run(st, notify)
+        if not st["paused"]:  # 일시정지 중에는 정기 리포트도 쉼 (/kpi 는 계속 됨)
+            from . import kpi
+            kpi.run(st, notify)
     except Exception:
         err = traceback.format_exc()
         print(err)
